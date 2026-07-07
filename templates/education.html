@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education - Edukasti Sampah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-[#f0f9f4] to-[#e1f2e9] min-h-screen flex">
+
+    <aside class="w-64 bg-white shadow-xl flex flex-col justify-between border-r border-green-100 flex-shrink-0">
+        <div class="p-6">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="bg-green-600 p-2.5 rounded-xl text-white shadow-md shadow-green-200">
+                    <i class="fa-solid fa-leaf text-xl"></i>
+                </div>
+                <span class="text-xl font-bold text-gray-800 tracking-tight">Edukasti <span class="text-green-600">Sampah</span></span>
+            </div>
+
+            <nav class="space-y-2">
+                <a href="/index" class="flex items-center gap-4 px-4 py-3 text-gray-500 hover:bg-gray-50 hover:text-green-600 rounded-xl font-medium transition-all">
+                    <i class="fa-solid fa-house text-lg"></i> Home
+                </a>
+                <a href="/scan" class="flex items-center gap-4 px-4 py-3 text-gray-500 hover:bg-gray-50 hover:text-green-600 rounded-xl font-medium transition-all">
+                    <i class="fa-solid fa-camera text-lg"></i> Scan Sampah
+                </a>
+                <a href="/history" class="flex items-center gap-4 px-4 py-3 text-gray-500 hover:bg-gray-50 hover:text-green-600 rounded-xl font-medium transition-all">
+                    <i class="fa-solid fa-clock-rotate-left text-lg"></i> History
+                </a>
+                <a href="/education" class="flex items-center gap-4 px-4 py-3 bg-green-50 text-green-700 rounded-xl font-semibold shadow-sm transition-all">
+                    <i class="fa-solid fa-book-open text-lg"></i> Education
+                </a>
+                <a href="/profile" class="flex items-center gap-4 px-4 py-3 text-gray-500 hover:bg-gray-50 hover:text-green-600 rounded-xl font-medium transition-all">
+                    <i class="fa-solid fa-user text-lg"></i> Profile
+                </a>
+            </nav>
+        </div>
+
+        <div class="p-4 border-t border-gray-100 bg-gray-50/50 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-green-200 flex items-center justify-between overflow-hidden border border-green-300">
+                    <img id="sidebar-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed={{ nama_user }}" alt="avatar">
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold text-gray-700">{{ nama_user }}</h4>
+                    <p class="text-xs text-gray-400">Mahasiswa</p>
+                </div>
+            </div>
+            <a href="/" class="text-gray-400 hover:text-red-500 transition-colors">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </a>
+        </div>
+        </aside>
+
+    <main class="flex-1 p-8 overflow-y-auto">
+        <header class="mb-6">
+            <h1 class="text-3xl font-bold text-gray-800">Edukasi Sampah</h1>
+            <p class="text-gray-500 mt-1">Pelajari cara mengelola dan memilah sampah demi bumi yang lebih hijau.</p>
+        </header>
+
+        <div class="flex border-b border-gray-200 mb-8 gap-8 text-sm font-medium">
+            <button id="tab-tips" onclick="bukaTab('tips')" class="border-b-2 border-green-600 text-green-600 pb-3 px-1 font-semibold flex items-center gap-2 transition-all">
+                <i class="fa-solid fa-lightbulb"></i> Tips Praktis
+            </button>
+            <button id="tab-artikel" onclick="bukaTab('artikel')" class="text-gray-400 hover:text-gray-600 pb-3 px-1 flex items-center gap-2 transition-all">
+                <i class="fa-solid fa-newspaper"></i> Artikel Mendalam
+            </button>
+        </div>
+
+        <div id="konten-tips" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl">
+            
+            <div onclick="bukaModal('tips1')" class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 hover:shadow-md hover:border-green-300 cursor-pointer transition-all flex flex-col justify-between group">
+                <div>
+                    <div class="w-full h-40 bg-emerald-50 rounded-2xl flex items-center justify-center text-5xl mb-5 border border-emerald-100 group-hover:bg-emerald-100 transition-colors">
+                        🛍️✨
+                    </div>
+                    <span class="text-[10px] uppercase tracking-wider bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-md font-bold">Gaya Hidup</span>
+                    <h3 class="text-lg font-bold text-gray-800 mt-3 mb-2 leading-snug group-hover:text-green-600 transition-colors">Selalu Bawa Kantong Belanja Sendiri</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">Kurangi pemakaian kantong kresek sekali pakai dengan membawa totebag kain saat belanja.</p>
+                </div>
+                <div class="mt-5 pt-4 border-t border-gray-50 flex items-center justify-between text-xs text-gray-400">
+                    <span><i class="fa-regular fa-clock mr-1"></i> Klik untuk Detail Langkah</span>
+                    <span class="text-green-500 font-bold opacity-0 group-hover:opacity-100 transition-opacity">Buka →</span>
+                </div>
+            </div>
+
+            <div onclick="bukaModal('tips2')" class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 hover:shadow-md hover:border-blue-300 cursor-pointer transition-all flex flex-col justify-between group">
+                <div>
+                    <div class="w-full h-40 bg-blue-50 rounded-2xl flex items-center justify-center text-5xl mb-5 border border-blue-100 group-hover:bg-blue-100 transition-colors">
+                        🥤❌
+                    </div>
+                    <span class="text-[10px] uppercase tracking-wider bg-blue-100 text-blue-800 px-2.5 py-1 rounded-md font-bold">Diet Plastik</span>
+                    <h3 class="text-lg font-bold text-gray-800 mt-3 mb-2 leading-snug group-hover:text-blue-600 transition-colors">Katakan Tidak pada Sedotan Plastik</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">Gunakan sedotan stainless steel atau langsung minum dari gelas untuk memangkas limbah plastik mikro.</p>
+                </div>
+                <div class="mt-5 pt-4 border-t border-gray-50 flex items-center justify-between text-xs text-gray-400">
+                    <span><i class="fa-regular fa-clock mr-1"></i> Klik untuk Detail Langkah</span>
+                    <span class="text-green-500 font-bold opacity-0 group-hover:opacity-100 transition-opacity">Buka →</span>
+                </div>
+            </div>
+
+            <div onclick="bukaModal('tips3')" class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 hover:shadow-md hover:border-amber-300 cursor-pointer transition-all flex flex-col justify-between group">
+                <div>
+                    <div class="w-full h-40 bg-amber-50 rounded-2xl flex items-center justify-center text-5xl mb-5 border border-amber-100 group-hover:bg-amber-100 transition-colors">
+                        🍽️💚
+                    </div>
+                    <span class="text-[10px] uppercase tracking-wider bg-amber-100 text-amber-800 px-2.5 py-1 rounded-md font-bold">Food Waste</span>
+                    <h3 class="text-lg font-bold text-gray-800 mt-3 mb-2 leading-snug group-hover:text-amber-600 transition-colors">Habiskan Makanan Tanpa Sisa</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">Sampah makanan sisa adalah penyumbang gas metana terbesar di TPA. Ambil porsi secukupnya.</p>
+                </div>
+                <div class="mt-5 pt-4 border-t border-gray-50 flex items-center justify-between text-xs text-gray-400">
+                    <span><i class="fa-regular fa-clock mr-1"></i> Klik untuk Detail Langkah</span>
+                    <span class="text-green-500 font-bold opacity-0 group-hover:opacity-100 transition-opacity">Buka →</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="konten-artikel" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl hidden">
+            
+            <div onclick="bukaModal('artikel1')" class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 hover:shadow-md hover:border-orange-300 cursor-pointer transition-all flex flex-col justify-between group">
+                <div>
+                    <div class="w-full h-40 bg-orange-50 rounded-2xl flex items-center justify-center text-5xl mb-5 border border-orange-100 group-hover:bg-orange-100 transition-colors">
+                        📦🗑️
+                    </div>
+                    <span class="text-[10px] uppercase tracking-wider bg-orange-100 text-orange-800 px-2.5 py-1 rounded-md font-bold">Organik</span>
+                    <h3 class="text-lg font-bold text-gray-800 mt-3 mb-2 leading-snug group-hover:text-green-600 transition-colors">Emas Hitam di Balik Dapur Kita: Mengapa Harus Mengompos?</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">Opini mendalam mengenai pentingnya mengembalikan hak nutrisi tanah lewat sisa sisa sampah makanan dapur harian.</p>
+                </div>
+                <div class="mt-5 pt-4 border-t border-gray-50 flex justify-between items-center text-xs text-gray-400">
+                    <span><i class="fa-regular fa-calendar mr-1"></i> 21 Juni 2026</span>
+                    <span class="text-green-600 font-semibold group-hover:underline">Baca Artikel →</span>
+                </div>
+            </div>
+
+            <div onclick="bukaModal('artikel2')" class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 hover:shadow-md hover:border-teal-300 cursor-pointer transition-all flex flex-col justify-between group">
+                <div>
+                    <div class="w-full h-40 bg-teal-50 rounded-2xl flex items-center justify-center text-5xl mb-5 border border-teal-100 group-hover:bg-teal-100 transition-colors">
+                        ♻️🍾
+                    </div>
+                    <span class="text-[10px] uppercase tracking-wider bg-teal-100 text-teal-800 px-2.5 py-1 rounded-md font-bold">Daur Ulang</span>
+                    <h3 class="text-lg font-bold text-gray-800 mt-3 mb-2 leading-snug group-hover:text-teal-600 transition-colors">Menghidupkan Kembali Plastik: Peran Vital Bank Sampah</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">Ulasan mengenai sudut pandang ekonomi sirkular dalam melihat sampah plastik sebagai komoditas menguntungkan.</p>
+                </div>
+                <div class="mt-5 pt-4 border-t border-gray-50 flex justify-between items-center text-xs text-gray-400">
+                    <span><i class="fa-regular fa-calendar mr-1"></i> 18 Juni 2026</span>
+                    <span class="text-green-600 font-semibold group-hover:underline">Baca Artikel →</span>
+                </div>
+            </div>
+
+            <div onclick="bukaModal('artikel3')" class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 hover:shadow-md hover:border-red-300 cursor-pointer transition-all flex flex-col justify-between group">
+                <div>
+                    <div class="w-full h-40 bg-red-50 rounded-2xl flex items-center justify-center text-5xl mb-5 border border-red-100 group-hover:bg-red-100 transition-colors">
+                        🟢🔵🔴
+                    </div>
+                    <span class="text-[10px] uppercase tracking-wider bg-red-100 text-red-800 px-2.5 py-1 rounded-md font-bold">Pemilahan</span>
+                    <h3 class="text-lg font-bold text-gray-800 mt-3 mb-2 leading-snug group-hover:text-red-600 transition-colors">Krisis Tak Terlihat: Makna di Balik Warna Tong Sampah</h3>
+                    <p class="text-sm text-gray-500 leading-relaxed">Menyoroti fenomena kontaminasi silang material akibat ketidakpedulian masyarakat memilah sampah dasar.</p>
+                </div>
+                <div class="mt-5 pt-4 border-t border-gray-50 flex justify-between items-center text-xs text-gray-400">
+                    <span><i class="fa-regular fa-calendar mr-1"></i> 15 Juni 2026</span>
+                    <span class="text-green-600 font-semibold group-hover:underline">Baca Artikel →</span>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="modal-edukasi" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden max-h-[85vh] flex flex-col animate-[fadeIn_0.2s_ease-out]">
+            
+            <div class="p-6 border-b border-gray-100 flex justify-between items-start bg-gray-50">
+                <div>
+                    <span id="modal-badge" class="text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-md font-bold">Kategori</span>
+                    <h2 id="modal-title" class="text-2xl font-bold text-gray-800 mt-2">Judul Konten</h2>
+                </div>
+                <button onclick="tutupModal()" class="text-gray-400 hover:text-gray-600 p-2 hover:bg-gray-200 rounded-full transition-colors">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            
+            <div id="modal-body" class="p-8 overflow-y-auto text-gray-600 text-base leading-relaxed space-y-4">
+            </div>
+            
+            <div class="p-4 border-t border-gray-100 bg-gray-50 text-right">
+                <button onclick="tutupModal()" class="bg-green-600 hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-xl text-sm transition-all shadow-md shadow-green-100">
+                    Selesai Membaca
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. FUNGSI UNTUK PINDAH TAB
+        function bukaTab(namaTab) {
+            const tabTips = document.getElementById('tab-tips');
+            const tabArtikel = document.getElementById('tab-artikel');
+            const kontenTips = document.getElementById('konten-tips');
+            const kontenArtikel = document.getElementById('konten-artikel');
+
+            if (namaTab === 'tips') {
+                tabTips.className = "border-b-2 border-green-600 text-green-600 pb-3 px-1 font-semibold flex items-center gap-2 transition-all";
+                tabArtikel.className = "text-gray-400 hover:text-gray-600 pb-3 px-1 flex items-center gap-2 transition-all";
+                kontenTips.classList.remove('hidden');
+                kontenArtikel.classList.add('hidden');
+            } else if (namaTab === 'artikel') {
+                tabArtikel.className = "border-b-2 border-green-600 text-green-600 pb-3 px-1 font-semibold flex items-center gap-2 transition-all";
+                tabTips.className = "text-gray-400 hover:text-gray-600 pb-3 px-1 flex items-center gap-2 transition-all";
+                kontenArtikel.classList.remove('hidden');
+                kontenTips.classList.add('hidden');
+            }
+        }
+
+        // DATABASE ISI KONTEN (TIPS = LANGKAH, ARTIKEL = BACAAN)
+        const databaseEdukasi = {
+            tips1: {
+                title: "Selalu Bawa Kantong Belanja Sendiri",
+                badge: "Gaya Hidup",
+                badgeClass: "bg-emerald-100 text-emerald-800",
+                content: `
+                    <p class="font-semibold text-gray-700 mb-2">Mengapa ini penting?</p>
+                    <p class="text-sm">Kantong plastik membutuhkan waktu hingga 500 tahun untuk terurai. Dengan membawa kantong sendiri, kamu berkontribusi mengurangi jutaan limbah plastik mikro.</p>
+                    <div class="mt-4 bg-emerald-50 p-4 rounded-2xl border border-emerald-100 text-sm">
+                        <p class="font-bold text-emerald-800 mb-2">📋 Langkah-Langkah Praktis:</p>
+                        <ul class="list-decimal list-inside space-y-2 text-gray-700">
+                            <li><b>Sediakan Tas Kain (Totebag):</b> Taruh masing-masing di jok motor atau tas kuliah harianmu.</li>
+                            <li><b>Tolak Secara Sopan:</b> Saat kasir hendak memasukkan barang ke kresek, katakan dari awal kalau kamu bawa kantong sendiri.</li>
+                            <li><b>Cuci Berkala:</b> Jaga kebersihan totebag kainmu dengan mencucinya seminggu sekali agar tetap higienis.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            tips2: {
+                title: "Katakan Tidak pada Sedotan Plastik",
+                badge: "Diet Plastik",
+                badgeClass: "bg-blue-100 text-blue-800",
+                content: `
+                    <p class="font-semibold text-gray-700 mb-2">Fakta Lingkungan:</p>
+                    <p class="text-sm">Sedotan plastik masuk dalam daftar limbah yang paling banyak mencemari laut dan membahayakan keselamatan satwa air seperti penyu.</p>
+                    <div class="mt-4 bg-blue-50 p-4 rounded-2xl border border-blue-100 text-sm">
+                        <p class="font-bold text-blue-800 mb-2">📋 Langkah-Langkah Praktis:</p>
+                        <ul class="list-decimal list-inside space-y-2 text-gray-700">
+                            <li><b>Biasakan Minum Langsung:</b> Belajarlah untuk meminum langsung dari bibir gelas tanpa bantuan sedotan.</li>
+                            <li><b>Gunakan Sedotan Alternatif:</b> Beli sedotan berbahan reusable seperti *Stainless Steel* atau bambu.</li>
+                            <li><b>Sampaikan Lebih Awal:</b> Saat memesan es teh atau kopi di kafe, sampaikan ke barista: <i>"Jangan pakai sedotan plastik ya."</i></li>
+                        </ul>
+                    </div>
+                `
+            },
+            tips3: {
+                title: "Habiskan Makanan Tanpa Sisa",
+                badge: "Food Waste",
+                badgeClass: "bg-amber-100 text-amber-800",
+                content: `
+                    <p class="font-semibold text-gray-700 mb-2">Dampak Terhadap Lingkungan:</p>
+                    <p class="text-sm">Sampah sisa makanan yang menumpuk di TPA menghasilkan gas metana, salah satu gas rumah kaca berbahaya pemicu utama pemanasan global.</p>
+                    <div class="mt-4 bg-amber-50 p-4 rounded-2xl border border-amber-100 text-sm">
+                        <p class="font-bold text-amber-800 mb-2">📋 Langkah-Langkah Praktis:</p>
+                        <ul class="list-decimal list-inside space-y-2 text-gray-700">
+                            <li><b>Kontrol Porsi Makan:</b> Ambil porsi nasi dan lauk sedikit dulu, jika kurang baru menambahnya kembali.</li>
+                            <li><b>Belanja Terencana:</b> Catat menu masakan sebelum ke pasar agar bahan sayur tidak membusuk percuma di kulkas.</li>
+                            <li><b>Simpan Sisa Makanan:</b> Masukkan sisa makanan yang masih layak ke wadah tertutup di kulkas untuk dihangatkan esok hari.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            
+            // ================= BAGIAN ARTIKEL ASLI (BACAAN ESAY / NARASI BUKAN LIST) =================
+            artikel1: {
+                title: "Emas Hitam di Balik Dapur Kita: Mengapa Harus Mengompos?",
+                badge: "Organik",
+                badgeClass: "bg-orange-100 text-orange-800",
+                content: `
+                    <p class="mb-3 text-gray-600">Setiap hari, jutaan ton sisa makanan dan sampah dapur dibuang begitu saja hingga berakhir menumpuk di Tempat Pembuangan Akhir (TPA). Di sana, sampah-sampah organik ini tertimbun tanpa adanya sirkulasi oksigen yang cukup. Akibatnya, mereka membusuk secara anaerob dan melepaskan gas metana—sebuah emisi gas rumah kaca yang kekuatannya merusak atmosfer jauh lebih destruktif daripada karbon dioksida. Padahal, di balik penumpukan tak berharga itu, tersimpan sebuah potensi emas yang luar biasa untuk kesuburan bumi, yakni pupuk kompos alami.</p>
+                    <p class="mb-3 text-gray-600">Mengompos pada hakikatnya adalah cara manusia meniru keteraturan siklus kerja alam. Di dalam ekosistem hutan belantara, dedaunan kering yang gugur serta buah-buahan liar yang membusuk akan jatuh kembali menyentuh tanah. Di situlah mikroorganisme lokal bekerja mengurainya menjadi unsur hara, mengembalikannya sebagai nutrisi pokok bagi pertumbuhan pohon-pohon baru. Ketika kita memproses sisa potongan sayur harian di rumah, kita sedang melakukan restorasi tanah yang selama ini terkikis oleh zat kimia.</p>
+                    <p class="text-gray-600">Dengan menumbuhkan kesadaran mengompos mandiri, kita tidak hanya berhasil memangkas suplai volume sampah harian keluarga ke TPA hingga mencapai angka 50 persen. Lebih dari itu, langkah kultural ini adalah pembuktian kepedulian nyata kita dalam memperbaiki struktur ekologi tanah langsung dari pekarangan rumah kita sendiri. Sebuah langkah sunyi yang mengubah limbah berbahaya menjadi berkah melimpah.</p>
+                `
+            },
+            artikel2: {
+                title: "Menghidupkan Kembali Plastik: Menilik Peran Vital Bank Sampah",
+                badge: "Daur Ulang",
+                badgeClass: "bg-teal-100 text-teal-800",
+                content: `
+                    <p class="mb-3 text-gray-600">Plastik kerap kali dinobatkan sebagai musuh utama kelestarian alam akibat ketahanannya yang membutuhkan waktu ratusan tahun untuk bisa hancur terurai secara alami. Kendati demikian, apabila materi ini ditinjau menggunakan kacamata ekonomi sirkular, plastik sejatinya merupakan sebuah komoditas berharga tinggi yang tidak sepantasnya dibiarkan teronggok mengotori ekosistem lautan maupun tanah. Di sinilah kehadiran lembaga Bank Sampah memegang peranan krusial sebagai jembatan penyelamat lingkungan sekaligus ekonomi warga.</p>
+                    <p class="mb-3 text-gray-600">Berbeda dengan tempat pembuangan sampah konvensional, Bank Sampah mengadopsi struktur operasional layaknya perbankan umum. Masyarakat diposisikan sebagai nasabah yang datang bukan untuk membuang percuma, melainkan untuk "menabung" material anorganik yang telah mereka pilah dari rumah. Sampah plastik bersih yang berhasil dihimpun ini selanjutnya dikirim ke pabrik pengolahan untuk dilebur ulang menjadi bijih plastik sekunder. Siklus manufaktur kreatif ini sukses memangkas konsumsi energi produksi dan meminimalisir eksploitasi minyak bumi secara drastis.</p>
+                    <p class="text-gray-600">Lebih mendalam dari sekadar urusan kebersihan lingkungan fisik, Bank Sampah secara revolusioner berhasil mengubah paradigma berpikir masyarakat luas terhadap arti sebuah limbah. Sesuatu yang dahulunya dianggap kotor dan tidak berharga, kini bermutasi menjadi instrumen finansial yang dapat dikonversi menjadi rupiah, sembako, atau dana darurat. Ini menjadi bukti nyata bahwa kelestarian alam dan kemakmuran finansial dapat tumbuh berdampingan.</p>
+                `
+            },
+            artikel3: {
+                title: "Krisis Tak Terlihat: Pentingnya Menghargai Warna Tong Sampah",
+                badge: "Pemilahan",
+                badgeClass: "bg-red-100 text-red-800",
+                content: `
+                    <p class="mb-3 text-gray-600">Kita tentu sudah sangat familier melihat pemandangan deretan tong sampah tiga warna—hijau, biru, dan merah—yang berjejer menghiasi sudut-sudut jalanan kota. Namun sayangnya, bagi mayoritas lapisan masyarakat, pembagian warna tersebut sering kali dianggap sebagai pemanis dekorasi tata ruang publik belaka. Kebiasaan buruk membuang botol plastik ke dalam tong hijau atau menyatukan sisa makanan berkuah ke dalam tong biru masih jamak ditemui. Ketidakpedulian kolektif ini memicu terjadinya krisis operasional yang fatal di pusat pengelolaan limbah.</p>
+                    <p class="mb-3 text-gray-600">Ketika materi organik digabungkan begitu saja dengan materi anorganik di wadah yang sama, seketika itu pula terjadi bencana kontaminasi silang. Kertas, majalah, atau kardus kering yang awalnya memiliki nilai daur ulang tinggi langsung kehilangan kualitas seratnya begitu tercampur oleh minyak atau basahnya sisa makanan. Dampaknya, seluruh kerja keras para petugas kebersihan di lapangan dalam memilah tumpukan sampah menjadi sia-sia, dan material berharga tersebut terpaksa berakhir busuk di TPA tanpa bisa diselamatkan.</p>
+                    <p class="text-gray-600">Sistem pewarnaan pada tempat sampah sejatinya adalah bahasa komunikasi visual universal yang dirancang demi keselamatan ekosistem bumi beserta manusia di dalamnya. Warna hijau melambangkan kehidupan yang kembali terurai (organik), warna biru menandakan sirkulasi bahan industri (anorganik), dan warna merah bertindak sebagai alarm peringatan bahaya zat beracun (B3). Menghormati perbedaan kode warna ini adalah bentuk empati sosiologis paling mendasar kita terhadap lingkungan dan profesi para pejuang kebersihan.</p>
+                `
+            }
+        };
+
+        // 2. FUNGSI UNTUK MEMBUKA MODAL POP-UP
+        function bukaModal(idKonten) {
+            const data = databaseEdukasi[idKonten];
+            if (!data) return;
+
+            document.getElementById('modal-title').innerText = data.title;
+            document.getElementById('modal-badge').innerText = data.badge;
+            document.getElementById('modal-badge').className = "text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-md font-bold " + data.badgeClass;
+            document.getElementById('modal-body').innerHTML = data.content;
+
+            document.getElementById('modal-edukasi').classList.remove('hidden');
+        }
+
+        // 3. FUNGSI UNTUK MENUTUP MODAL POP-UP
+        function tutupModal() {
+            document.getElementById('modal-edukasi').classList.add('hidden');
+        }
+
+        // Close modal klik luar area putih
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal-edukasi');
+            if (event.target == modal) {
+                tutupModal();
+            }
+        }
+
+        // Memuat foto profil dari localStorage biar ngga tabrakan/hilang pas pindah halaman
+        window.addEventListener('DOMContentLoaded', () => {
+            const fotoTersimpan = localStorage.getItem('user_foto_local');
+            if (fotoTersimpan) {
+                document.getElementById('sidebar-avatar').src = fotoTersimpan;
+            }
+        });
+    </script>
+
+</body>
+</html>

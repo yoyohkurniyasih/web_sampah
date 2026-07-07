@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk - Edukasti Sampah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-gradient-to-tr from-[#e8f5ee] via-[#f4faf7] to-[#e1f2e9] min-h-screen flex items-center justify-center p-4">
+
+    <div class="w-full max-w-md bg-white/80 backdrop-blur-md p-8 rounded-3xl shadow-xl border border-green-50 text-center space-y-6">
+        
+        <div class="flex flex-col items-center space-y-2">
+            <div class="text-green-600 text-4xl"><i class="fa-solid fa-leaf"></i></div>
+            <h2 class="text-xl font-bold text-gray-800">Edukasti Sampah</h2>
+        </div>
+
+        {% if error %}
+        <div class="bg-red-50 text-red-600 text-xs p-3 rounded-xl font-medium text-left border border-red-100">
+            <i class="fa-solid fa-circle-exclamation mr-1"></i> {{ error }}
+        </div>
+        {% endif %}
+
+        <form action="/login" method="POST" class="space-y-4 text-left">
+            <div>
+                <label class="block text-xs font-semibold text-gray-500 mb-1 ml-1">Email Anda</label>
+                <input type="email" name="email" required placeholder="nama@email.com" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-green-500 text-sm transition-all">
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-gray-500 mb-1 ml-1">Kata Sandi</label>
+                <div class="relative flex items-center">
+                    <!-- Ditambahkan id="password" -->
+                    <input type="password" id="password" name="password" required placeholder="••••••••" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-green-500 text-sm transition-all pr-12">
+                    
+                    <!-- Ditambahkan id="togglePassword" -->
+                    <i type="button" id="togglePassword" class="fa-regular fa-eye absolute right-4 text-gray-400 cursor-pointer hover:text-green-600 transition-colors select-none"></i>
+                </div>
+            </div>
+
+            <button type="submit" class="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-bold py-3 rounded-xl shadow-md transition-all mt-2">
+                Masuk
+            </button>
+        </form>
+
+        <p class="text-xs text-gray-500">
+            Belum punya akun? <a href="/register" class="text-green-600 font-bold hover:underline">Daftar sekarang</a>
+        </p>
+    </div>
+
+    <!-- SCRIPT JAVASCRIPT UNTUK TOGGLE PASSWORD -->
+    <script>
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+
+        togglePassword.addEventListener('click', function () {
+            // Cek tipe input sekarang, lalu balikkan kondisinya
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            
+            // Ubah ikon mata (fa-eye biasa <-> fa-eye-slash coret)
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+    </script>
+
+</body>
+</html>

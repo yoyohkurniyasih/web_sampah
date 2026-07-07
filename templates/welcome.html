@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Datang - Edukasti Sampah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-gradient-to-tr from-[#e8f5ee] via-[#f4faf7] to-[#e1f2e9] min-h-screen flex flex-col items-center justify-center p-6 relative">
+    
+    <div class="absolute top-4 right-4 text-green-200/50 text-[180px] pointer-events-none select-none">
+        <i class="fa-solid fa-leaf rotate-45"></i>
+    </div>
+    <div class="absolute bottom-4 left-4 text-green-200/40 text-[140px] pointer-events-none select-none -rotate-12">
+        <i class="fa-solid fa-leaf"></i>
+    </div>
+
+    <div class="w-full max-w-xl text-center space-y-6 z-10">
+        <div class="flex justify-center">
+            <div class="text-green-600 text-5xl bg-white p-4 rounded-full shadow-md flex items-center justify-center border border-green-100">
+                <i class="fa-solid fa-arrows-spin animate-spin" style="animation-duration: 8s;"></i>
+            </div>
+        </div>
+
+        <div class="space-y-2">
+            <h1 class="text-4xl font-extrabold text-[#1c4d32] tracking-tight">Selamat Datang</h1>
+            <p class="text-gray-600 font-medium text-base">Kelola Sampahmu untuk Bumi yang Lebih Baik</p>
+        </div>
+
+        <div class="flex justify-center my-6">
+            <div class="relative w-64 h-64 bg-gradient-to-b from-sky-200 to-emerald-100 rounded-full shadow-xl flex items-center justify-center border-4 border-white overflow-hidden group hover:scale-105 transition-transform duration-300">
+                <div class="absolute inset-0 bg-emerald-500/10 animate-pulse"></div>
+                <div class="grid grid-cols-3 gap-6 text-center z-10 p-4">
+                    <div class="text-emerald-700 text-3xl"><i class="fa-solid fa-dumpster"></i></div>
+                    <div class="text-amber-700 text-3xl"><i class="fa-solid fa-apple-whole"></i></div>
+                    <div class="text-blue-600 text-3xl"><i class="fa-solid fa-bottle-water"></i></div>
+                    <div class="text-green-600 col-span-3 text-5xl mt-2 animate-bounce">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center max-w-sm mx-auto pt-4">
+            <a href="/login" class="w-full sm:w-1/2 bg-white text-gray-700 border border-gray-300 hover:border-green-500 hover:text-green-600 font-bold py-3 px-6 rounded-full shadow-sm text-center transition-all">
+                Masuk
+            </a>
+            <a href="/register" class="w-full sm:w-1/2 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-bold py-3 px-6 rounded-full shadow-md text-center transition-all">
+                Daftar
+            </a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,80 @@
+[
+    {
+        "filename": "scan_0229731d07db4c05a0531516b8eb002c.jpg",
+        "waktu": "Hari ini, 16:27 WIB",
+        "hasil": "Organik",
+        "akurasi": "99.91%"
+    },
+    {
+        "filename": "scan_7eb5438a11b04bd3b2bee4fa6ff78ce5.jpg",
+        "waktu": "Hari ini, 16:30 WIB",
+        "hasil": "Organik",
+        "akurasi": "99.91%"
+    },
+    {
+        "filename": "scan_1481a14e37d4479097a729484f2e4f62.jpg",
+        "waktu": "Hari ini, 14:25 WIB",
+        "hasil": "Organik",
+        "akurasi": "99.91%"
+    },
+    {
+        "filename": "scan_be4fd596db7a4b62aeb26aeb700d8d2a.jpg",
+        "waktu": "Hari ini, 11:49 WIB",
+        "hasil": "Organik",
+        "akurasi": "99.91%"
+    },
+    {
+        "filename": "scan_403ed87268a74b3fb7a052147aec5ab9.jpg",
+        "waktu": "Hari ini, 11:51 WIB",
+        "hasil": "Anorganik",
+        "akurasi": "96.64%"
+    },
+    {
+        "filename": "scan_cc09d476047e48488b6ddc8c6cf99185.jpeg",
+        "waktu": "Hari ini, 11:53 WIB",
+        "hasil": "Organik",
+        "akurasi": "60.82%"
+    },
+    {
+        "filename": "scan_b4b7af81264d4ae189019c396463cb04.jpeg",
+        "waktu": "Hari ini, 11:54 WIB",
+        "hasil": "Anorganik",
+        "akurasi": "93.49%"
+    },
+    {
+        "filename": "scan_279457a1af2b4f178683b3bc9e0f489a.jpeg",
+        "waktu": "Hari ini, 11:55 WIB",
+        "hasil": "Anorganik",
+        "akurasi": "95.30%"
+    },
+    {
+        "filename": "scan_ae40e69448e34965b432269bd20fb3dc.jpeg",
+        "waktu": "Hari ini, 11:55 WIB",
+        "hasil": "Anorganik",
+        "akurasi": "95.30%"
+    },
+    {
+        "filename": "scan_340dc6a4859c42cd83bd340b3a50d708.jpeg",
+        "waktu": "Hari ini, 11:55 WIB",
+        "hasil": "Anorganik",
+        "akurasi": "95.30%"
+    },
+    {
+        "filename": "scan_f9cdb7a7d95649279b8efbdbb6e1bcac.jpeg",
+        "waktu": "Hari ini, 11:55 WIB",
+        "hasil": "Anorganik",
+        "akurasi": "95.30%"
+    },
+    {
+        "filename": "scan_35781ce879964bdc85275e0ff603d6cf.jpeg",
+        "waktu": "Hari ini, 12:07 WIB",
+        "hasil": "Anorganik",
+        "akurasi": "95.30%"
+    },
+    {
+        "filename": "scan_906fccd1f95f4afd9886fe775081a639.jpeg",
+        "waktu": "Hari ini, 14:33 WIB",
+        "hasil": "Anorganik",
+        "akurasi": "95.30%"
+    }
+]

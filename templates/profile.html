@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Edukasti Sampah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-[#f0f9f4] to-[#e1f2e9] min-h-screen flex">
+
+    <!-- SIDEBAR -->
+    <aside class="w-64 bg-white shadow-xl flex flex-col justify-between border-r border-green-100 flex-shrink-0">
+        <div class="p-6">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="bg-green-600 p-2.5 rounded-xl text-white shadow-md shadow-green-200">
+                    <i class="fa-solid fa-leaf text-xl"></i>
+                </div>
+                <span class="text-xl font-bold text-gray-800 tracking-tight">Edukasti <span class="text-green-600">Sampah</span></span>
+            </div>
+
+            <nav class="space-y-2">
+                <a href="/index" class="flex items-center gap-4 px-4 py-3 text-gray-500 hover:bg-gray-50 hover:text-green-600 rounded-xl font-medium transition-all">
+                    <i class="fa-solid fa-house text-lg"></i> Home
+                </a>
+                <a href="/scan" class="flex items-center gap-4 px-4 py-3 text-gray-500 hover:bg-gray-50 hover:text-green-600 rounded-xl font-medium transition-all">
+                    <i class="fa-solid fa-camera text-lg"></i> Scan Sampah
+                </a>
+                <a href="/history" class="flex items-center gap-4 px-4 py-3 text-gray-500 hover:bg-gray-50 hover:text-green-600 rounded-xl font-medium transition-all">
+                    <i class="fa-solid fa-clock-rotate-left text-lg"></i> History
+                </a>
+                <a href="/education" class="flex items-center gap-4 px-4 py-3 text-gray-500 hover:bg-gray-50 hover:text-green-600 rounded-xl font-medium transition-all">
+                    <i class="fa-solid fa-book-open text-lg"></i> Education
+                </a>
+                <a href="/profile" class="flex items-center gap-4 px-4 py-3 bg-green-50 text-green-700 rounded-xl font-semibold shadow-sm transition-all">
+                    <i class="fa-solid fa-user text-lg"></i> Profile
+                </a>
+            </nav>
+        </div>
+
+        <!-- SIDEBAR USER INFO -->
+        <div class="p-4 border-t border-gray-100 bg-gray-50/50 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-green-200 flex items-center justify-between overflow-hidden border border-green-300 flex-shrink-0">
+                    <img id="sidebar-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed={{ nama_user }}" alt="avatar" class="w-full h-full object-cover">
+                </div>
+                <div>
+                    <h4 id="sidebar-user-name" class="text-sm font-semibold text-gray-700">{{ nama_user }}</h4>
+                    <p class="text-xs text-gray-400">Mahasiswa</p>
+                </div>
+            </div>
+            <a href="/logout" class="text-gray-400 hover:text-red-500 transition-colors" title="Keluar Akun">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 p-8 overflow-y-auto">
+        <header class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-800">Profil Saya</h1>
+            <p class="text-gray-500 mt-1">Kelola informasi akun dan pantau kontribusi hijau kamu di sini.</p>
+        </header>
+
+        <div class="max-w-4xl grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- LEFT CARD (AVATAR & MOTTO) -->
+            <div class="lg:col-span-1 bg-white rounded-3xl p-6 shadow-sm border border-gray-100 flex flex-col items-center text-center">
+                <div class="w-28 h-28 rounded-full bg-green-100 p-1 border-2 border-green-500 mb-4 overflow-hidden shadow-inner flex-shrink-0">
+                    <img id="display-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed={{ nama_user }}" alt="Avatar Profil" class="w-full h-full object-cover">
+                </div>
+                <h2 id="display-nama-kiri" class="text-xl font-bold text-gray-800">{{ nama_user }}</h2>
+                <p id="display-tagline" class="text-sm text-green-600 font-medium mt-0.5">Mahasiswa Yatsi Madani</p>
+                
+                <div class="w-full bg-gray-50 rounded-2xl p-4 mt-6 border border-gray-100">
+                    <p class="text-xs font-bold text-gray-400 uppercase tracking-wider text-left mb-1">Motto Hidup</p>
+                    <p id="display-motto" class="text-xs text-gray-600 italic text-left leading-relaxed">
+                        "Semua orang pasti bisa sukses, hanya orang malas yang mengabaikannya."
+                    </p>
+                </div>
+
+                <button onclick="bukaModalEdit()" class="w-full mt-6 bg-green-600 hover:bg-green-700 text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition-all shadow-md shadow-green-100 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-user-gear"></i> Edit Profil
+                </button>
+            </div>
+
+            <!-- RIGHT CARD (STATS & DETAILS) -->
+            <div class="lg:col-span-2 space-y-6">
+                
+                <!-- STATS GRID -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 flex items-center gap-4">
+                        <div class="p-3 bg-green-50 text-green-600 rounded-xl text-2xl">
+                            <i class="fa-solid fa-qrcode"></i>
+                        </div>
+                        <div>
+                            <span class="block text-2xl font-bold text-gray-800">{{ total_scan if total_scan is defined else 0 }}</span>
+                            <span class="text-xs text-gray-400 font-medium">Total Scan Sampah</span>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 flex items-center gap-4">
+                        <div class="p-3 bg-amber-50 text-amber-600 rounded-xl text-2xl">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <div>
+                            <span class="block text-2xl font-bold text-gray-800">1,250</span>
+                            <span class="text-xs text-gray-400 font-medium">Poin Eko-Hijau</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ACCOUNT DETAILS -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4 pb-2 border-b border-gray-50 flex items-center gap-2">
+                        <i class="fa-solid fa-address-card text-green-600"></i> Informasi Akun
+                    </h3>
+                    <div class="space-y-4 text-sm">
+                        <div class="grid grid-cols-3 py-1">
+                            <span class="text-gray-400 font-medium">Nama Lengkap</span>
+                            <span id="display-nama-kanan" class="col-span-2 text-gray-700 font-semibold">{{ nama_user }}</span>
+                        </div>
+                        <div class="grid grid-cols-3 py-1">
+                            <span class="text-gray-400 font-medium">Status</span>
+                            <span class="col-span-2 text-gray-700">Mahasiswa Aktif</span>
+                        </div>
+                        <div class="grid grid-cols-3 py-1">
+                            <span class="text-gray-400 font-medium">Institusi</span>
+                            <span id="display-institusi" class="col-span-2 text-gray-700">Yatsi Madani</span>
+                        </div>
+                        <div class="grid grid-cols-3 py-1">
+                            <span class="text-gray-400 font-medium">Aktivitas Terakhir</span>
+                            <span class="col-span-2 text-gray-700 flex items-center gap-1.5 text-xs text-emerald-600 bg-emerald-50 w-fit px-2.5 py-0.5 rounded-full font-medium">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Membaca Artikel Kompos (Barusan)
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL EDIT PROFILE -->
+    <div id="modal-edit" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden animate-[fadeIn_0.2s_ease-out]">
+            
+            <div class="p-6 border-b border-gray-100 bg-gray-50 flex justify-between items-center">
+                <h3 class="text-lg font-bold text-gray-800"><i class="fa-solid fa-user-pen text-green-600 mr-2"></i>Edit Informasi Profil</h3>
+                <button onclick="tutupModalEdit()" class="text-gray-400 hover:text-gray-600 p-1.5 hover:bg-gray-200 rounded-full transition-all">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form onsubmit="simpanPerubahan(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5">Ganti Foto Profil</label>
+                    <input type="file" id="input-foto" accept="image/*" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2 text-sm text-gray-700 file:mr-4 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-green-50 file:text-green-700 hover:file:bg-green-100 transition-all">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5">Nama Lengkap</label>
+                    <input type="text" id="input-nama" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-700 focus:outline-none focus:border-green-500 focus:bg-white transition-all">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5">Nama Institusi / Kampus</label>
+                    <input type="text" id="input-institusi" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-700 focus:outline-none focus:border-green-500 focus:bg-white transition-all">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5">Motto Hidup</label>
+                    <textarea id="input-motto" rows="3" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-700 focus:outline-none focus:border-green-500 focus:bg-white transition-all resize-none"></textarea>
+                </div>
+
+                <div class="pt-4 border-t border-gray-100 flex justify-end gap-3">
+                    <button type="button" onclick="tutupModalEdit()" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-600 font-semibold text-sm rounded-xl transition-all">
+                        Batal
+                    </button>
+                    <button type="submit" class="px-5 py-2 bg-green-600 hover:bg-green-700 text-white font-semibold text-sm rounded-xl shadow-md shadow-green-100 transition-all">
+                        Simpan Perubahan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- CORE SCRIPT -->
+    <script>
+        // Memuat semua data profil yang tersimpan saat halaman pertama kali dibuka
+        window.addEventListener('DOMContentLoaded', () => {
+            const fotoTersimpan = localStorage.getItem('user_foto_local');
+            if (fotoTersimpan) {
+                document.getElementById('display-avatar').src = fotoTersimpan;
+                document.getElementById('sidebar-avatar').src = fotoTersimpan;
+            }
+
+            const namaTersimpan = localStorage.getItem('user_nama_local');
+            if (namaTersimpan) {
+                document.getElementById('display-nama-kiri').innerText = namaTersimpan;
+                document.getElementById('display-nama-kanan').innerText = namaTersimpan;
+                document.getElementById('sidebar-user-name').innerText = namaTersimpan;
+            }
+
+            const institusiTersimpan = localStorage.getItem('user_institusi_local');
+            if (institusiTersimpan) {
+                document.getElementById('display-institusi').innerText = institusiTersimpan;
+                document.getElementById('display-tagline').innerText = "Mahasiswa " + institusiTersimpan;
+            }
+
+            const mottoTersimpan = localStorage.getItem('user_motto_local');
+            if (mottoTersimpan) {
+                document.getElementById('display-motto').innerText = `"${mottoTersimpan}"`;
+            }
+        });
+
+        function bukaModalEdit() {
+            const namaSekarang = document.getElementById('display-nama-kanan').innerText;
+            const institusiSekarang = document.getElementById('display-institusi').innerText;
+            const mottoSekarang = document.getElementById('display-motto').innerText.replace(/"/g, '');
+
+            document.getElementById('input-nama').value = namaSekarang;
+            document.getElementById('input-institusi').value = institusiSekarang;
+            document.getElementById('input-motto').value = mottoSekarang;
+
+            document.getElementById('modal-edit').classList.remove('hidden');
+        }
+
+        function tutupModalEdit() {
+            document.getElementById('modal-edit').classList.add('hidden');
+            document.getElementById('input-foto').value = '';
+        }
+
+        function simpanPerubahan(event) {
+            event.preventDefault();
+
+            const namaBaru = document.getElementById('input-nama').value;
+            const institusiBaru = document.getElementById('input-institusi').value;
+            const mottoBaru = document.getElementById('input-motto').value;
+            const fotoInput = document.getElementById('input-foto');
+
+            // Proses penyimpanan foto jika ada file baru diunggah
+            if (fotoInput.files && fotoInput.files[0]) {
+                const pembacaFile = new FileReader();
+                pembacaFile.onload = function(e) {
+                    const dataGambarBase64 = e.target.result;
+                    document.getElementById('display-avatar').src = dataGambarBase64;
+                    document.getElementById('sidebar-avatar').src = dataGambarBase64;
+                    localStorage.setItem('user_foto_local', dataGambarBase64);
+                }
+                pembacaFile.readAsDataURL(fotoInput.files[0]);
+            }
+
+            // Update UI secara real-time
+            document.getElementById('display-nama-kiri').innerText = namaBaru;
+            document.getElementById('display-nama-kanan').innerText = namaBaru;
+            document.getElementById('sidebar-user-name').innerText = namaBaru;
+            document.getElementById('display-institusi').innerText = institusiBaru;
+            document.getElementById('display-tagline').innerText = "Mahasiswa " + institusiBaru;
+            document.getElementById('display-motto').innerText = `"${mottoBaru}"`;
+
+            // Simpan teks ke localStorage agar sinkron di seluruh halaman internal dashboard
+            localStorage.setItem('user_nama_local', namaBaru);
+            localStorage.setItem('user_institusi_local', institusiBaru);
+            localStorage.setItem('user_motto_local', mottoBaru);
+
+            tutupModalEdit();
+        }
+
+        // Tutup modal jika user mengklik area luar modal box
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal-edit');
+            if (event.target == modal) {
+                tutupModalEdit();
+            }
+        }
+    </script>
+</body>
+</html>
